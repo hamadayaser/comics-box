@@ -45,7 +45,7 @@ canvas{display:block}button{font:400 40px/1.2 Lalezar,Tahoma;cursor:pointer;colo
 #dlg .q{display:grid;gap:18px;width:1500px}.qt{background:var(--cream);color:var(--ink);border:0;border-radius:18px;padding:16px 34px 22px;font:600 35px/1.5 "Readex Pro",Tahoma;text-align:right}
 #pz{direction:rtl;pointer-events:none}#pz>*{pointer-events:auto}#file{position:absolute;inset:0;background:#0b0a0ce0;display:grid;place-content:center;justify-items:center;gap:36px;text-align:center}#file h2{margin:0;font:400 80px/1.1 Lalezar,Tahoma;color:var(--gold)}#file .rw{display:flex;gap:34px}#file p{margin:0;font-size:38px}
 #say{position:absolute;top:34px;bottom:150px;width:960px;display:flex;flex-direction:column;justify-content:center;gap:18px;pointer-events:none}#say .qt{pointer-events:auto;box-shadow:0 0 0 6px var(--ink);line-height:1.42;padding:12px 30px 18px}#say .qt.on{background:var(--gold)}#say.r{right:34px}#say.l{left:34px}#bk{position:absolute;bottom:34px;right:34px}
-#fl{position:absolute;inset:0;background:#fffbe9;opacity:0;pointer-events:none}#fl.on{animation:fl .6s ease-out}@keyframes fl{0%{opacity:0}6%{opacity:.55}14%{opacity:.08}22%{opacity:.4}100%{opacity:0}}
+#fl{position:absolute;inset:0;background:#bfe0ff;opacity:0;pointer-events:none}#fl.on{animation:fl 1.3s ease-in-out}@keyframes fl{0%{opacity:0}25%{opacity:.15}100%{opacity:0}}
 #fit.sh{animation:shk .5s linear}@keyframes shk{20%{translate:-14px 8px}40%{translate:12px -9px}60%{translate:-8px 6px}80%{translate:6px -3px}}
 #ttl h1{font-size:190px}@media(prefers-reduced-motion:reduce){#nx,#pop .fg div{animation:none}}
 .arr.ok{top:auto;bottom:48px;background:#1f6b57;font-size:92px}.arr{position:absolute;left:50%;top:44px;font:400 128px/1 Lalezar,Tahoma;color:#fff;background:#b3261e;border:10px solid #fff;outline:10px solid var(--ink);padding:14px 56px 40px;direction:rtl;white-space:nowrap;transform:translateX(-50%) rotate(-4deg);animation:arr .42s cubic-bezier(.2,1.5,.4,1)}@keyframes arr{0%{transform:translateX(-50%) rotate(-16deg) scale(3);opacity:0}60%{opacity:1}}
@@ -91,9 +91,9 @@ addEventListener('pointerdown',zfl,{once:true});
 /* أصوات الشخصيات: الشفايف ماشية مع شدة الصوت */
 const NV=new Promise(()=>{}),VB={},Z=0;let vs=null,ve=null,vt0=0,vEnd=Promise.resolve();
 let SPD=1.1;try{SPD=+localStorage.getItem('spf')||1.1}catch{}const STR=b=>{if(SPD==1)return b;const sr=b.sampleRate,x=b.getChannelData(0),N=sr*.036|0,H=N>>1,K=sr*.009|0,n=Math.floor((x.length/SPD-N)/H);if(n<4)return b;const o=ac.createBuffer(1,n*H+N,sr),y=o.getChannelData(0);let q=0;for(let i=0;i<n;i++){const c=Math.round(i*H*SPD);let p=c;if(i){let m=-1e9;for(let d=-K;d<=K;d+=2){const s=c+d;if(s<0||s+N>x.length)continue;let v=0,e=1e-6;for(let j=0;j<H;j+=6){v+=x[s+j]*x[q+H+j];e+=x[s+j]*x[s+j]}v/=Math.sqrt(e);if(v>m){m=v;p=s}}}if(p+N>x.length)break;for(let j=0;j<N;j++)y[i*H+j]+=x[p+j]*(.5-.5*Math.cos(2*Math.PI*j/N));q=p;if(q+H+H>x.length)break}return o};
-const VK=["0", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "x", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "r0", "r1", "t"],raw={};const vload=async k=>{if(VB[k]||!ac)return VB[k];if(!raw[k])raw[k]=(EN&&window.SPE?SPE(k).then(r=>r.arrayBuffer()):SPK(k));const b=STR(await ac.decodeAudioData((await raw[k]).slice(0))),d=b.getChannelData(0),h=b.sampleRate/40|0,e=[];let mx=0;for(let i=0;i<d.length;i+=h){let q=0,n=Math.min(h,d.length-i);for(let j=0;j<n;j+=2)q+=d[i+j]*d[i+j];q=Math.sqrt(q*2/n);e.push(q);mx=Math.max(mx,q)}b.e=e.map(v=>v/mx);return VB[k]=b};
+const VK=["0", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "x", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "r0", "r1", "t"],raw={};const vload=async k=>{if(VB[k]||!ac)return VB[k];if(!raw[k])raw[k]=(EN&&window.SPE?SPE(k).then(r=>r.arrayBuffer()):SPK(k));const b=STR(await ac.decodeAudioData((await raw[k]).slice(0))),d=b.getChannelData(0),h=b.sampleRate/40|0,e=[];let mx=0;for(let i=0;i<d.length;i+=h){let q=0,n=Math.min(h,d.length-i);for(let j=0;j<n;j+=2)q+=d[i+j]*d[i+j];q=Math.sqrt(q*2/n);e.push(q);mx=Math.max(mx,q)}b.e=NLE(e,mx);return VB[k]=b};
 const vstop=()=>{if(vs){try{vs.stop()}catch{}vs=null}ve=null;if(fxg)fxg.gain.value=1};
-const amp=()=>{if(!ve||!ac)return 0;return ve[Math.floor((ac.currentTime-vt0)*40)]||0};
+const NLE=(e,mx)=>e.map((v,i)=>{if(v<mx*.025)return 0;let m=mx*.14;for(let j=Math.max(0,i-22);j<=i+22&&j<e.length;j++)if(e[j]>m)m=e[j];return Math.min(1,v/m)}),amp=()=>{if(!ve||!ac)return 0;return ve[Math.floor((ac.currentTime-vt0-Math.min(.3,(ac.outputLatency||0)+(ac.outputLatency?0:ac.baseLatency||0)))*40)]||0},mS={},MOP=(k,t)=>{const s=mS[k]=mS[k]||{o:0,t:0},e=amp(),d=t-s.t;let o=e>.34?1:e<.13?0:s.o;if(!s.o&&e>=.13&&d>110)o=1;if(s.o&&d<60)o=1;else if(s.o&&d>170)o=0;else if(!s.o&&d<70)o=0;if(o!=s.o){s.o=o;s.t=t}return s.o};
 let QKx_=0,LTx_='';const vo=(k,t='')=>{t=ENT(t);LTx_=t;kD=0;setTimeout(()=>{const c_=!$('#bub').classList.contains('on');KIN(c_?null:talk,c_,t,k)},0);vstop();const me=run;return vEnd=(async()=>{let b=null;if(!EN||window.ENV)try{if(A()&&(EN&&window.SPEH?SPEH(k):VK.includes(k)))b=await vload(k)}catch(e){console.warn('voice',k,e)}if(me!=run)return NV;let d=EN?(t?Math.max(1500,700+t.length*72)/SPD:900):Math.max(900,t.length*62);if(b){vs=ac.createBufferSource();vs.buffer=b;vs.connect(mg);fxg.gain.value=.4;vt0=ac.currentTime+.02;ve=b.e;vs.start(vt0);d=b.duration*1000;if(/(\.\.\.|…)[\s»"]*$/.test(t)&&ve){let i=ve.length-1;while(i>4&&ve[i]<.1)i--;d=Math.min(d,(i+1)*25+60)}}talkTo=performance.now()+d;kD=d;await wait(d);if(fxg)fxg.gain.value=1;return d})()};
 /* محرك الرسوم الحية */
 const VS='attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}',N=14,K=10,FS=`precision highp float;varying vec2 v;uniform sampler2D A,B,M,P,A2,B2,M2;uniform float sx;
@@ -130,7 +130,7 @@ async function scene(n){const s=SC[n],g=gR&&gR!=n?gR:null,X=gX,I=[n,s.nob?n:n+'_
 function draw(t){if(!cur)return;const s=SC[cur],T=t/1000;if(tw){const k=Math.min(1,(t-tw.s)/tw.d),e=ease(k);cam=[0,1].map(i=>tw.a[i]+(tw.b[i]-tw.a[i])*e);cam[2]=Math.exp(Math.log(tw.a[2])+(Math.log(tw.b[2])-Math.log(tw.a[2]))*e);if(k>=1)tw=null}
  const hc=[],hp=[],oc=[],op=[],od=[],sc=[],so=[],add=(c,p,d,inn=.45)=>{oc.push(...c);op.push(p[0],p[1],inn,0);od.push(d[0],d[1],d[2],0)};const live=slow?0:1;let i=0;
  for(const k in s.hd){const sp=talk==k&&t<talkTo;i++;
-  const mo=SX(cur,k+'M');if(mo){const op1=sp&&(ve?amp()>.3:Math.abs(Math.sin(Math.floor(T*7.5)*12.9898)*43758.5)%1>.38),on=(s.open[k]?1:0)!=(op1?1:0);sc.push(...mo);so.push(on?1:0)}
+  const mo=SX(cur,k+'M');if(mo){const op1=sp&&(ve?MOP(k,t):Math.abs(Math.sin(Math.floor(T*7.5)*12.9898)*43758.5)%1>.38),on=(s.open[k]?1:0)!=(op1?1:0);sc.push(...mo);so.push(on?1:0)}
   const ey=SX(cur,k+'E');if(ey){const b=bk[k]=bk[k]||{n:t+800+i*700};if(t>b.n+130)b.n=t+2300+Math.random()*3000;sc.push(...ey);so.push(t>b.n&&live?1:0)}}
  (s.ln||[]).forEach((l,j)=>{const on=talk&&t<talkTo&&l[2].includes(talk)?1:0,q=cur+j;lnv[q]=(lnv[q]||0)+(on-(lnv[q]||0))*.06;hc.push(l[0],0);hp.push(l[0],l[1],(Math.sin(T*.8+j*1.9)*.0032+lnv[q]*(Math.sin(T*2.7)*.006+Math.sin(T*1.6)*.004))*live,0)});
  const c0=cam;if(s.nh&&cam[2]>1.03&&live)cam=[cam[0]+Math.sin(T*.55)*5,cam[1]+Math.sin(T*.8+1)*3,cam[2]];
@@ -163,7 +163,7 @@ const road9=(T,P,z)=>{const dt=Math.min(.05,Math.max(0,T-wT));wT=T;const go_=typ
   wx.fillStyle='#10262e';wx.beginPath();wx.ellipse(x+40*s*t[1],gy,150*s,46*s,0,0,7);wx.fill()}
  wx.globalAlpha=1;wx.globalCompositeOperation='destination-in';wx.drawImage(wI,0,0,960,540);wx.globalCompositeOperation='source-over';const[X,Y]=P(0,0);dc.globalAlpha=1;dc.drawImage(wC,X,Y,1920*z,1080*z)};let w7=0;
 const flip=async n=>{const t=await tex(n);if(cur=='x'){gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,t)}};
-const thunder=()=>{ZF('thunder',.8);if(cur=='x'&&!slow)[['xb',0],['x0',170],['xb',260],['x0',1000]].forEach(([n,d])=>setTimeout(()=>flip(n),d));const f=$('#fl');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');noise(.12,2400,900,.16);noise(2.6,170,60,.5,.35)};
+const thunder=()=>{ZF('thunder',.8);if(cur=='x'&&!slow)[['xb',60],['x0',1000]].forEach(([n,d])=>setTimeout(()=>flip(n),d));const f=$('#fl');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');noise(.12,2400,900,.16);noise(2.6,170,60,.5,.35)};
 let rainS=0;const rain=()=>{if(performance.now()-rainS<5500)return;rainS=performance.now();ZF('rain',.3)||noise(6,2600,2100,.05)};
 /* نهاية القبض: القضبان بتنزل قدام المجرم */
 const PF={};const pf=(X,Y,r,a,c)=>{let q=PF[c];if(!q){q=PF[c]=document.createElement('canvas');q.width=q.height=96;const x=q.getContext('2d');for(let i=0;i<9;i++){const w=i*.698,R_=i?15:0,a_=48+Math.cos(w)*R_,b_=48+Math.sin(w)*R_,g=x.createRadialGradient(a_,b_,0,a_,b_,30);g.addColorStop(0,c+'66');g.addColorStop(.6,c+'30');g.addColorStop(1,c+'00');x.fillStyle=g;x.fillRect(0,0,96,96)}}dc.globalAlpha=Math.max(0,Math.min(1,a));dc.drawImage(q,X-r*1.5,Y-r*1.5,r*3,r*3)};
@@ -184,9 +184,11 @@ const arrest=(txt)=>async()=>{cap('');hush();cgT=0;const f=$('#fl');await jump('
 const loop=t=>{if($('#glb').classList.contains('on')&&!document.hidden)draw(t);requestAnimationFrame(loop)};
 /* طبقات وانتقالات */
 const LY=['glb','pop','end'];let lay=null;const show=n=>{LY.forEach(l=>$('#'+l).classList.toggle('on',l==n));lay=n};
-const old=$('#old'),ox=old.getContext('2d');
-const snap=()=>{ox.globalCompositeOperation='source-over';ox.clearRect(0,0,1920,1080);if(lay=='glb'){ox.drawImage(glc,0,0,1920,1080);ox.drawImage(dc.canvas,0,0,1920,1080)}else return 0;return 1};
-const iris=(x,y,ms=900)=>new Promise(r=>{S.whoosh();old.style.transition='none';old.style.clipPath=`circle(2200px at ${x}px ${y}px)`;void old.offsetWidth;old.style.transition=`clip-path ${slow?10:ms}ms cubic-bezier(.6,0,.4,1)`;old.style.clipPath=`circle(0px at ${x}px ${y}px)`;setTimeout(r,ms*.8)});
+let old=$('#old'),ox=old.getContext('2d');
+/* كل قطع ليه لوحة جديدة: مستحيل تبان صورة قديمة ولو فريم واحد على تابلت بطيء */
+const fresh=()=>{const p=old,q=document.createElement('canvas');q.id='old';q.className=p.className;q.width=1920;q.height=1080;q.style.cssText='pointer-events:none;transition:none;opacity:1;clip-path:none';old=q;ox=q.getContext('2d');return()=>{p.replaceWith(q);p.width=p.height=1}};
+const snap=()=>{const o0=old,x0=ox,put=fresh();if(lay=='glb'){ox.drawImage(glc,0,0,1920,1080);ox.drawImage(dc.canvas,0,0,1920,1080)}else{old=o0;ox=x0;return 0}put();return 1};
+const iris=()=>new Promise(r=>{S.whoosh();const o_=old;o_.style.willChange='opacity';o_.style.transition='none';o_.style.opacity=1;void o_.offsetWidth;o_.style.transition=`opacity ${slow?10:340}ms ease-in-out`;o_.style.opacity=0;setTimeout(r,360)});
 /* كلام */
 const cap=(t,k,b)=>{t=ENT(t);const e=$('#cap');e.classList.remove('on');if(t){e.textContent=t;e.classList.toggle('bot',!!b);void e.offsetWidth;e.classList.add('on');vo(k,t)}};
 const gtalk=()=>{};
@@ -197,16 +199,16 @@ const sfx=(t,X,Y)=>{ZFW(t);const e=document.createElement('div');e.className='sf
 const say=(w,t,k)=>{talk=w;talkTo=performance.now()+9e4;vo(k,t)};
 const pt=(X,Y)=>{const c=tw?tw.b:cam;return[(X-c[0])*c[2]+960,(Y-c[1])*c[2]+540]};
 const PRE=(n,gR)=>{const s=SC[n],g=gR&&gR!=n?gR:null,X=gX,I=[n,s.nob?n:n+'_b',n+'_m',s.p];if(g)I.push(g,SC[g].nob?g:g+'_b',g+'_m');return lv(Promise.all(I.map(tex)))};
-async function G(n,cm,o={}){const g_=o.g||null,was=lay=='glb'&&cur;if(was==n&&!o.from&&bR==(g_&&g_!=n?g_:null)){gR=g_;if(o.g)gX=o.gx;MV(cm,o);return}
+async function G(n,cm,o={}){const g_=o.g||null,was=lay=='glb'&&cur;if(o.from&&o.start&&!o.g&&!idx&&was==n){setCam(o.start,0);setCam(cm,o.ms??2400);draw(performance.now());return}if(was==n&&!o.from&&bR==(g_&&g_!=n?g_:null)){gR=g_;if(o.g)gX=o.gx;MV(cm,o);return}
  await PRE(n,g_);
  const same=was&&SC[was].p==SC[n].p&&!o.from;if(same){gR=g_;if(o.g)gX=o.gx;await scene(n);old.style.transition='none';old.style.opacity=0;MV(cm,o,1);show('glb');draw(performance.now());return}
- const had=snap();if(had){old.style.transition='none';old.style.opacity=0;old.style.clipPath='none';await RF();await RF();old.style.opacity=1}gR=g_;if(o.g)gX=o.gx;await scene(n);
+ const had=snap();if(had){await RF();await RF();await RF()}gR=g_;if(o.g)gX=o.gx;await scene(n);
  setCam(o.start||cm,0);if(o.start)setCam(cm,o.ms??2400);show('glb');draw(performance.now());if(had)await lv(iris(...(o.from||[960,540])))}
 const RF=()=>{const me=run;return new Promise(r=>{requestAnimationFrame(()=>me==run&&r());setTimeout(()=>me==run&&r(),60)})};
 const MV=(cm,o,nw)=>{const c=tw?tw.b:cam,d=Math.hypot(c[0]-cm[0],c[1]-cm[1])*cm[2],z=Math.abs(Math.log(cm[2]/c[2]));if(o.cut||(nw&&o.ms==null&&(d>150||z>.16)))setCam(cm,0);else setCam(cm,o.ms??(nw?700:1200))};
 const clean=()=>{ox.clearRect(0,0,1920,1080);old.style.opacity=1;old.style.clipPath='none'};
 const line=(w,t,k,at,wd,to,d=450)=>async()=>{await wait(QKx_?(QKx_=0,30):d);say(w,t,k);bubble(t,at,wd,pt(...to))};
-const flash=()=>{const f=$('#fl');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');S.shot()};
+const flash=()=>S.shot();   // من غير أي ومضة بيضا
 
 const SPL=[];const OPN={};const ST={};const hd=(...k)=>Object.fromEntries(k.map(x=>[x,0]));
 /* المخرج: يقطع بين المتكلم والسامع، يبدل الوضعية وسط الكلام الطويل، ويحط الفقاعة في مكان فاضي */
