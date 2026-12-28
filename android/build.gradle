@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.ilhome.comicsbox'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.ilhome.comicsbox'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    buildTypes { release { minifyEnabled false } }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    androidResources { noCompress += ['mp3', 'webp', 'png', 'jpg', 'woff2'] }
+    sourceSets { main { assets.srcDirs = [file("$projectDir/build/box")] } }
+}
+
+// The web files at the project root are copied into the app before each build.
+def copyBox = tasks.register('copyBox', Sync) {
+    from(rootDir) {
+        include 'index.html', 'app.html', 'f/**', 'img/**', 'fikri/**', 'lake/**', 'planet/**', 'wissam/**'
+    }
+    into "$projectDir/build/box/www"
+}
+tasks.named('preBuild') { dependsOn copyBox }

@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><string name="app">علبة الكوميكس</string><color name="y">#ffcf3a</color><style name="T" parent="@android:style/Theme.Material.Light.NoActionBar"><item name="android:windowFullscreen">true</item><item name="android:windowBackground">@color/y</item><item name="android:statusBarColor">@color/y</item><item name="android:navigationBarColor">@color/y</item></style></resources>
