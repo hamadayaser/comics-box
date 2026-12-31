@@ -25,3 +25,6 @@
 @keyframes plo{from{rotate:-5deg}to{rotate:-3deg}}@keyframes plb{from{transform:scaleX(0)}to{transform:none}}@keyframes plt{from{transform:translateX(5cqw);opacity:0}to{transform:none;opacity:1}}
 #cv button:disabled{opacity:.6}
 .bu.sub.say{background:#fffdf4f2;color:#10243b;border-radius:2.4cqw}
+
+#rs31{display:flex;gap:1.2cqw;margin-top:1.2cqw}#cv #rs31 button{font-size:2.3cqw;padding:1cqw 2.6cqw;background:#04182bdd;color:#4ff0dc;border:.25cqw solid #4ff0dc;min-height:44px}#ff svg{width:62%}
+html.en #ff svg{transform:scaleX(-1)}

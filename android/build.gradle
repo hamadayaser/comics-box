@@ -22,7 +22,7 @@ android {
 // The web files at the project root are copied into the app before each build.
 def copyBox = tasks.register('copyBox', Sync) {
     from(rootDir) {
-        include 'index.html', 'app.html', 'f/**', 'img/**', 'fikri/**', 'lake/**', 'planet/**', 'wissam/**'
+        include 'index.html', 'app.html', 'f/**', 'img/**', 'fikri/**', 'lake/**', 'pk/**', 'planet/**', 'wissam/**'
     }
     into "$projectDir/build/box/www"
 }
