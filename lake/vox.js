@@ -2,13 +2,15 @@
 const SK_={},SB={},SD={};window.SND=(n,o)=>{for(const k in o){const s=atob(o[k]),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);SB[k]=u.buffer}};
 const VX=EN?window.VOXE=window.VOXE||{}:window.VOX=window.VOX||{},CH=()=>S&&S.id?S.id.replace(/\D/g,'')||'1':'1',vkey=i=>CH()+'/'+i;
 const sPack=n=>SK_[n]||(SK_[n]=new Promise(r=>{const e=document.createElement('script');e.src=`${EN?'e':'s'}${n}.js`;e.async=true;e.onload=()=>{e.remove();r()};e.onerror=()=>{delete SK_[n];e.remove();r()};document.head.append(e)}));
-async function sGet(k){if(SD[k])return SD[k];const v=VX[k];if(!v)return null;if(!SB[k])await sPack(v[0]);if(!SB[k]||!ac)return null;return SD[k]=ac.decodeAudioData(SB[k].slice(0)).catch(()=>null)}
+let SPD=1;try{SPD=+localStorage.getItem('spd')||1}catch{}const STR=b=>{if(SPD==1)return b;const sr=b.sampleRate,x=b.getChannelData(0),N=sr*.036|0,H=N>>1,K=sr*.009|0,n=Math.floor((x.length/SPD-N)/H);if(n<4)return b;const o=ac.createBuffer(1,n*H+N,sr),y=o.getChannelData(0);let q=0;for(let i=0;i<n;i++){const c=Math.round(i*H*SPD);let p=c;if(i){let m=-1e9;for(let d=-K;d<=K;d+=2){const s=c+d;if(s<0||s+N>x.length)continue;let v=0,e=1e-6;for(let j=0;j<H;j+=6){v+=x[s+j]*x[q+H+j];e+=x[s+j]*x[s+j]}v/=Math.sqrt(e);if(v>m){m=v;p=s}}}if(p+N>x.length)break;for(let j=0;j<N;j++)y[i*H+j]+=x[p+j]*(.5-.5*Math.cos(2*Math.PI*j/N));q=p;if(q+H+H>x.length)break}return o};
+if(![.85,1,1.2].includes(SPD))SPD=1;
+async function sGet(k){if(SD[k])return SD[k];const v=VX[k];if(!v)return null;if(!SB[k])await sPack(v[0]);if(!SB[k]||!ac)return null;return SD[k]=ac.decodeAudioData(SB[k].slice(0)).then(STR).catch(()=>null)}
 // تحضير أصوات النبضات الجاية وتنضيف القديم
 function vAhead(i){for(let j=i;j<Math.min(L.length,i+7);j++){const k=vkey(j);if(VX[k])sGet(k);if(VX[k+'b'])sGet(k+'b')}for(const k in SD){const n=+k.split('/')[1].replace('b','');if(n<i-3||n>i+12)delete SD[k]}}
 let VS=[],vb=null;
 function vStop(){for(const s of VS)try{s.g.gain.setTargetAtTime(0,ac.currentTime,.02);s.s.stop(ac.currentTime+.08)}catch(e){}VS=[]}
 let vOut=null;const vBus=()=>{if(!vOut){const c=ac.createDynamicsCompressor();c.threshold.value=-10;c.ratio.value=4;c.connect(ac.destination);vOut=c}return vOut};
-function vPlay(k,g){const v=VX[k];if(!v)return;const r={k,t0:clk,env:v[2]};vb=r;if(!ac||mute)return;sGet(k).then(b=>{if(!b||g!=gen)return;const late=(clk-r.t0)/1000;if(late>b.duration)return;const s=ac.createBufferSource(),q=ac.createGain();s.buffer=b;q.gain.value=1.15;s.connect(q).connect(vBus());s.start(0,Math.max(0,late));VS.push({s,g:q})})}
+function vPlay(k,g){const v=VX[k];if(!v)return;const r={k,t0:clk,env:v[2]};vb=r;if(!ac||mute)return;sGet(k).then(b=>{if(!b||g!=gen)return;const late=(clk-r.t0)/1000/SPD;if(late>b.duration)return;const s=ac.createBufferSource(),q=ac.createGain();s.buffer=b;q.gain.value=1.15;s.connect(q).connect(vBus());s.start(0,Math.max(0,late));VS.push({s,g:q})})}
 const vDur=k=>VX[k]?VX[k][1]*1000:0;
 const vOpen=n=>{if(!vb)return null;const i=(n-vb.t0)/50|0;return i>=vb.env.length?0:+vb.env[i]};
 

@@ -28,3 +28,5 @@
 
 #rs31{display:flex;gap:1.2cqw;margin-top:1.2cqw}#cv #rs31 button{font-size:2.3cqw;padding:1cqw 2.6cqw;background:#04182bdd;color:#4ff0dc;border:.25cqw solid #4ff0dc;min-height:44px}#ff svg,#fb svg{width:62%}
 html.en #ff svg,html.en #fb svg{transform:scaleX(-1)}
+
+#ui #spd{position:absolute;left:0;bottom:calc(100% + 1.4cqh);width:auto;min-width:max(74px,8cqw);height:max(38px,3.7cqw);border-radius:9cqw;padding:0 1.6cqw .35cqw;color:#4ff0dc;font:400 max(18px,2.1cqw)/1 Lalezar,sans-serif;white-space:nowrap}html.en #ui #spd{left:auto;right:0}
