@@ -20,11 +20,11 @@
 #cv h1{font:400 10cqw/1 Lalezar,sans-serif;margin:0;text-shadow:0 .4cqw 2cqw #021}#cv p{font-size:2.2cqw;margin:.6cqw 0 1.6cqw}#cv button{font:400 3.2cqw/1 Lalezar,sans-serif;padding:1.5cqw 4cqw;border:0;border-radius:9cqw;background:#4ff0dc;color:#04182b;cursor:pointer;min-height:48px}#cv small{font-size:1.5cqw;color:#c9e8ea;margin-top:1.4cqw;display:flex;gap:1cqw;align-items:center}#cv small img{height:4.4cqw;background:#fff;border-radius:1cqw;padding:.4cqw}
 @media (prefers-reduced-motion:reduce){.shk{animation:none}}
 
-.bu.sub{left:54%;translate:-50% 0;top:auto;bottom:4.5cqh;max-width:66cqw;width:max-content;text-wrap:balance;background:#041a2bd9;font-size:2.3cqw;line-height:1.45;padding:.7cqw 1.8cqw;transform:translateY(1.2cqw);transition:transform .22s,opacity .18s}.bu.sub.on{transform:none}
+.bu.sub{left:58%;translate:-50% 0;top:auto;bottom:4.5cqh;max-width:57cqw;width:max-content;text-wrap:balance;background:#041a2bd9;font-size:2.3cqw;line-height:1.45;padding:.7cqw 1.8cqw;transform:translateY(1.2cqw);transition:transform .22s,opacity .18s}.bu.sub.on{transform:none}
 .plate{position:absolute;z-index:18;pointer-events:none;direction:rtl;font:400 8.4cqw/1 Lalezar,sans-serif;padding:.7cqw 2.6cqw 0;color:#04182b;animation:plo .4s cubic-bezier(.2,1.5,.4,1) both}.plate b{font-weight:400;position:relative;display:block;animation:plt .45s .12s cubic-bezier(.2,1.5,.4,1) both}.plate i{position:absolute;inset:0;background:var(--c);z-index:-1;clip-path:polygon(3% 12%,100% 0,96% 92%,0 100%);animation:plb .32s cubic-bezier(.2,.9,.3,1) both;transform-origin:100% 50%}.plate.dark{color:#fff}.plate.big{font-size:7.6cqw}
 @keyframes plo{from{rotate:-5deg}to{rotate:-3deg}}@keyframes plb{from{transform:scaleX(0)}to{transform:none}}@keyframes plt{from{transform:translateX(5cqw);opacity:0}to{transform:none;opacity:1}}
 #cv button:disabled{opacity:.6}
 .bu.sub.say{background:#fffdf4f2;color:#10243b;border-radius:2.4cqw}
 
-#rs31{display:flex;gap:1.2cqw;margin-top:1.2cqw}#cv #rs31 button{font-size:2.3cqw;padding:1cqw 2.6cqw;background:#04182bdd;color:#4ff0dc;border:.25cqw solid #4ff0dc;min-height:44px}#ff svg{width:62%}
-html.en #ff svg{transform:scaleX(-1)}
+#rs31{display:flex;gap:1.2cqw;margin-top:1.2cqw}#cv #rs31 button{font-size:2.3cqw;padding:1cqw 2.6cqw;background:#04182bdd;color:#4ff0dc;border:.25cqw solid #4ff0dc;min-height:44px}#ff svg,#fb svg{width:62%}
+html.en #ff svg,html.en #fb svg{transform:scaleX(-1)}
